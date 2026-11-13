@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-11-13
+
+> tag `v0.3.4`。其他项目：`cursor-std install <目标> --version 0.3.4`
+
+### Changed
+- `std-req-workflow` / `req-register`：当前 git 分支名含 `REQ-ID` 时，调整/补充/细化默认归入该 REQ，禁止默认另开序号；与主题可能不搭时生成前先请用户确认。
+- `req-workflow` / `WORKFLOW.md` / `implement-req`：与上述分支闸门对齐（Step 1、口令模板、常见坑）。
+
 ## [0.3.3] - 2026-11-06
 
 > tag `v0.3.3`。其他项目：`cursor-std install <目标> --version 0.3.3`

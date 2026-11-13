@@ -28,7 +28,7 @@ cursor-std configure-req /path/to/project \
 
 | 用户意图 | Skill |
 |----------|--------|
-| 登记 / 建 REQ / 只改台账不写码 | `req-register` |
+| 登记 / 建 REQ / 分支上补充细化（先看分支是否已绑定）/ 只改台账不写码 | `req-register` |
 | 按 REQ 实现代码 | `implement-req` |
 | 主路径已定，补页面 E2E | `add-e2e-test` |
 | 代码已确认，同步文档 | `sync-req-docs` |

@@ -12,4 +12,6 @@ alwaysApply: true
 - **阶段 skill**：登记 → `req-register`；实现 → `implement-req`；主路径定稿后 E2E → `add-e2e-test`；归档 → `sync-req-docs`；总览 → `req-workflow`（`WORKFLOW.md`）。
 - **实现主路径**：用户可见能力须有编排入口 + 流程地图（stage 1→N）；细则见 `std-readability` / `std-comments`，简报见 `implement-req`。
 - **自动化**：主路径定稿后再补页面 E2E（与 stage / testid 对齐）；小程序自动化仅占位。人工详测文档仍走归档后可选步骤，≠ E2E。
-- 范围外问题另开 REQ；中途改交互先改 REQ 再改码。
+- **分支绑定 REQ**：相关代码仓当前分支名含 `REQ-YYYYMMDD-XX` 时，调整 / 补充 / 细化**默认归入该 REQ**（更新台账备注或详情），**禁止**当成新需求另开序号。
+- **疑似不搭先确认**：新描述与分支 REQ 主题明显无关时，**生成前先问用户**选「归入当前 REQ」或「另开新 REQ」；用户未确认前不建新行、不改台账。
+- 范围外且用户确认另开时才新建 REQ；中途改交互先改同一条 REQ 再改码。

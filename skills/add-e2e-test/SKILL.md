@@ -10,7 +10,7 @@ description: >-
 
 在用户确认**主路径已定**（或口令含「主路径已定，补 E2E」）后执行。与 `implement-req` 同属阶段 A，**不**改 changelog / 功能真相 / ops。
 
-人工详测用例（步骤 + 预期写回 REQ）仍走 `req-workflow` 步骤 ⑤，**不等于**本 skill。
+人工详测：模块级走 `gen-manual-test`；短用例写回 REQ 见 `req-workflow` 步骤 ⑤ · F2。**不等于**本 skill。
 
 ## 前置
 

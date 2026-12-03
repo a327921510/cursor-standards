@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-03
+
+> tag `v0.3.5`。其他项目：`cursor-std install <目标> --version 0.3.5`
+
+### Added
+- `gen-manual-test` skill：按代码生成模块级人工详测 Markdown（P0/P1/P2）；禅道等导入 CSV 为可选附录。
+- `req-workflow`：步骤 ⑤ 拆 F1（`gen-manual-test`）/ F2（短用例写回 REQ）；阶段对照与口令速查同步。
+
+### Changed
+- `std-req-workflow.mdc` / `add-e2e-test`：交叉引用 `gen-manual-test`。
+
 ## [0.3.4] - 2026-11-13
 
 > tag `v0.3.4`。其他项目：`cursor-std install <目标> --version 0.3.4`

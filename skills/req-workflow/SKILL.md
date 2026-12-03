@@ -3,7 +3,7 @@ name: req-workflow
 description: >-
   REQ 文档驱动工作流总览：台账、分类、主流程、Cursor 口令与对话模板。
   触发词：工作流、REQ 工作流、口令速查、需求到上线、登记流程说明。
-  具体执行请用 req-register / implement-req / add-e2e-test / sync-req-docs。
+  具体执行请用 req-register / implement-req / add-e2e-test / gen-manual-test / sync-req-docs。
 ---
 
 # REQ 工作流（总览）
@@ -31,6 +31,7 @@ cursor-std configure-req /path/to/project \
 | 登记 / 建 REQ / 分支上补充细化（先看分支是否已绑定）/ 只改台账不写码 | `req-register` |
 | 按 REQ 实现代码 | `implement-req` |
 | 主路径已定，补页面 E2E | `add-e2e-test` |
+| 按代码生成模块级人工详测 | `gen-manual-test` |
 | 代码已确认，同步文档 | `sync-req-docs` |
 
 ## 文档资产

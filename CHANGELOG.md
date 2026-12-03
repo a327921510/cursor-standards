@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-03
+
+> tag `v0.3.6`。其他项目：`cursor-std install <目标> --version 0.3.6`
+
+### Changed
+- `gen-manual-test` / `req-workflow` / `std-req-workflow` / `sync-req-docs`：明确人工详测**非工作流必经**；仅用户点名时使用，多用于大型模块功能；禁止归档/实现后擅自生成。
+
 ## [0.3.5] - 2026-12-03
 
 > tag `v0.3.5`。其他项目：`cursor-std install <目标> --version 0.3.5`

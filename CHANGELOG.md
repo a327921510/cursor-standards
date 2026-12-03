@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-03
+
+> tag `v0.3.7`。其他项目：`cursor-std install <目标> --version 0.3.7`
+
+### Changed
+- `gen-manual-test`：新增深度档（`骨架`/`细`）、细档覆盖门禁、写用例前信号表、大范围强制分批；细档禁止对范围内弹窗「另开专项」逃避。
+
 ## [0.3.6] - 2026-12-03
 
 > tag `v0.3.6`。其他项目：`cursor-std install <目标> --version 0.3.6`

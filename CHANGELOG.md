@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-15
+
+> tag `v0.3.8`。其他项目：`cursor-std install <目标> --version 0.3.8`
+
+### Added
+- `std-mobile-stack`：移动端页面栈交互原则（列表进详情如 App 新开一页罩住列表，返回后列表原样；优先 KeepAlive / 等价缓存；仅移动端，不含管理后台 / PC）。
+
+### Changed
+- `std-req-workflow` / `req-register` / `req-workflow`：仅用户明确要求「登记/建 REQ」时才写台账；口头需求或直接改码时禁止擅自新建 REQ。
+
 ## [0.3.7] - 2026-12-03
 
 > tag `v0.3.7`。其他项目：`cursor-std install <目标> --version 0.3.7`

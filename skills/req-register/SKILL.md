@@ -2,14 +2,16 @@
 name: req-register
 description: >-
   Registers a new REQ or amends the REQ bound to the current git branch.
-  Use when the user says「按工作流登记需求」「建 REQ」「登记需求」「生成 REQ 台账」,
-  describes an adjustment/supplement/refinement that looks like a new REQ,
-  or asks to create a backlog entry without changing business code.
+  Use ONLY when the user explicitly says「按工作流登记需求」「建 REQ」「登记需求」
+  「生成 REQ 台账」「另开新 REQ」, or clearly asks to create/update a backlog
+  entry. Do NOT use just because the user described a feature or asked for code.
 ---
 
 # 登记 REQ（步骤 ①）
 
 按 REQ 文档驱动工作流登记或补充需求。本阶段**只改文档仓台账/详情**，不改业务代码。
+
+**触发闸门**：用户必须明确要求登记 / 建 REQ / 生成台账（或明确「另开新 REQ」）。仅描述功能、直接改代码、讨论方案 → **不要**调用本 skill、**不要**写台账。
 
 ## 前置：路径配置
 
@@ -50,6 +52,7 @@ description: >-
 
 ## 禁止
 
+- 用户未明确要求登记 / 建 REQ 时，主动新建台账行或详情文件
 - 分支已绑定 REQ 时，把补充/细化直接建成新序号（除非用户确认另开）
 - 疑似不搭时未经用户确认就新建或强行归入
 - 改业务代码仓

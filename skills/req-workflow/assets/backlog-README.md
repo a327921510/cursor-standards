@@ -8,5 +8,5 @@
 | [\_template.md](./_template.md) | 单条需求详情模板（大需求/复杂 Bug 用） |
 | `REQ-YYYYMMDD-XX-*.md` | 从模板复制出的具体需求 |
 
-收到需求后的第一步：在 `REQ-index.md` 加一行。  
-完整流程见项目已安装的 `req-workflow` skill（`WORKFLOW.md`）。
+用户明确要求「登记 / 建 REQ」时：在 `REQ-index.md` 加一行。  
+未点名登记时不要擅自建行。完整流程见已安装的 `req-workflow` skill（`WORKFLOW.md`）。

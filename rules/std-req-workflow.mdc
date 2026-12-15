@@ -5,9 +5,9 @@ alwaysApply: true
 
 # REQ 工作流规范（摘要）
 
-- **先留痕再写码**：口头需求当天在文档根 `backlog/REQ-index.md` 建 `REQ-YYYYMMDD-xx` 行；未入库不改业务代码。
+- **仅用户明确要求才建 REQ**：用户说「按工作流登记需求」「建 REQ」「登记需求」「生成 REQ 台账」等时，才走 `req-register` 写台账/详情。口头提需求、直接改代码、讨论方案 → **禁止**擅自新建 `REQ-*` 行或详情文件。
+- **已有 REQ 再按流程**：用户点名某 `REQ-ID` 或当前分支已绑定 REQ 时，实现 / 补充 / 归档按工作流；Commit footer 带同一 `REQ-ID`（多仓各自 commit 都带）。
 - **确认后再归档**：实现阶段不大改 changelog / 功能真相 / ops；用户说「已确认，同步文档」再做阶段 B。
-- **Commit footer** 带同一 `REQ-ID`；多仓各自 commit 都带该 ID。
 - **路径以本地配置为准**：`.cursor/rules/req-workflow.local.mdc`（`cursor-std configure-req` 生成）。缺失时停止并提示配置，禁止猜路径。
 - **阶段 skill**：登记 → `req-register`；实现 → `implement-req`；主路径定稿后 E2E → `add-e2e-test`；归档 → `sync-req-docs`；总览 → `req-workflow`（`WORKFLOW.md`）。模块级人工详测 `gen-manual-test` **仅用户明确要求时**使用（多用于大型模块功能），**不是**必经步骤。
 - **实现主路径**：用户可见能力须有编排入口 + 流程地图（stage 1→N）；细则见 `std-readability` / `std-comments`，简报见 `implement-req`。

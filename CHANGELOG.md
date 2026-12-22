@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.3.10] - 2026-12-22
+
+> tag `v0.3.10`。其他项目：`cursor-std install <目标> --version 0.3.10`
+
+### Added
+- `std-api-int64`：接口文档中的 `integer`/`int64`（及 `Long`）前后端按 **string** 对接；禁止当成 JS `number`，并要求 JSON 以字符串传输，避免长整型精度截断。
+
 ## [0.3.9] - 2026-12-22
 
 > tag `v0.3.9`。其他项目：`cursor-std install <目标> --version 0.3.9`

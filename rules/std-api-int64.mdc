@@ -1,0 +1,39 @@
+---
+description: 接口文档中的 integer/int64（及 Long）前后端按 string 对接，避免 JS 数字精度截断。读接口文档或写对接代码时应用。
+alwaysApply: true
+---
+
+# 接口 int64 按 string 对接
+
+JavaScript / TypeScript 的 `number` 只能安全表示到 `Number.MAX_SAFE_INTEGER`（`9007199254740991`）。接口文档里的 64 位整数经常超出该范围，按 `number` 建模会在传递和 `JSON.parse` 时截断。
+
+## 何时按 string
+
+接口文档（Swagger / OpenAPI / Knife4j 等）出现下列任一写法，该字段的**入参、出参、DTO、query、path、表单值**一律按 **string**，不要写成 `number`：
+
+- `integer <int64>`、`integer($int64)`、`integer(int64)`
+- `type: integer` 且 `format: int64`
+- 后端类型写明 `Long` / `long` / `int64`
+
+未标明 `int64` 的 `integer`、以及 `int32`，仍按 `number`。
+
+## 前端
+
+- 类型定义为 `string`；比较、路由、缓存 key、回传都用字符串。
+- 禁止 `Number(id)`、`parseInt`、一元 `+` 后再参与请求或存储。
+- 需要展示或计算时，先确认不会超出安全整数；金额等精确值用字符串或十进制库，不要先转 `number`。
+
+## 传输
+
+只改前端类型不够：JSON 数字字面量在解析时已经截断。对接契约里这类字段应按 **JSON string** 传输。
+
+- 写前端时：按 string 接。若文档标 int64、示例或真实报文却是 number，按 string 处理，并指出精度风险，不要默默改回 `number`。
+- 写后端或接口文档时：int64 字段序列化为字符串，文档类型与示例与此一致。
+
+```ts
+// ❌ 文档：id integer <int64>
+id: number
+
+// ✅
+id: string
+```

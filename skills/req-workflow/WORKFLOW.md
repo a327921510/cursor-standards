@@ -382,6 +382,8 @@ REQ-YYYYMMDD-xx 已归档，请生成详细测试用例（不改业务代码）�
 footer 带 REQ-YYYYMMDD-xx；不要自动 commit。
 ```
 
+若已 `git add` 且要真正提交，说「提交」或「拆分提交」（footer 仍带同一 `REQ-ID`）。
+
 ### 7.2 最小口令速查
 
 | 目的 | 你对 Cursor 说 |
@@ -394,6 +396,7 @@ footer 带 REQ-YYYYMMDD-xx；不要自动 commit。
 | 模块级人工详测（可选） | 「按 gen-manual-test：…」 |
 | 短用例写回 REQ（可选） | 「REQ-xxx 已归档，请生成详细测试用例」 |
 | commit 文案 | 「生成 commit 文案」（先 `git add`；走 commit-helper） |
+| 提交 / 拆分提交 | 「提交」或「拆分提交」（先 `git add`；走 commit-helper，只提交暂存区） |
 
 ---
 

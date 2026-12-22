@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-22
+
+> tag `v0.3.9`。其他项目：`cursor-std install <目标> --version 0.3.9`
+
+### Changed
+- `commit-helper`：按口令分流。出文案仍只读暂存区；用户说「提交 / 拆分提交」时，仅对已暂存改动合理分组并 commit。
+- `std-git-workflow` / `req-workflow`：与上述提交口令对齐。
+
 ## [0.3.8] - 2026-12-15
 
 > tag `v0.3.8`。其他项目：`cursor-std install <目标> --version 0.3.8`

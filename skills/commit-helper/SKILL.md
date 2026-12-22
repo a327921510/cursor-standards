@@ -1,17 +1,35 @@
 ---
 name: commit-helper
-description: 为已 git add 的暂存改动生成符合主流规范（Conventional Commits）的 commit 文案，供开发者参考取用；默认只读、不自动 add/commit。适用于任意语言与项目类型（前端/后端/移动端/桌面端，Python/Java/Node/TypeScript/Go 等）。触发词：commit、提交、写 commit message、生成提交信息、暂存后出文案、提交前总结 diff、conventional commit。
+description: >-
+  处理已 git add 的暂存改动：出 Conventional Commits 文案，或在用户明确要求时拆分并提交。
+  口令是「生成 commit 文案 / 写提交信息 / 提交前总结 diff」时只读起草；
+  口令是「提交 / 拆分提交 / 帮我 commit / 提交这些改动」时，只对暂存区合理分组并真正 commit。
+  「生成提交信息」仍走出文案。适用于任意语言与项目类型。
+  触发词：commit、提交、拆分提交、写 commit message、生成提交信息、暂存后出文案、提交前总结 diff、conventional commit。
 ---
 
 # Commit Helper（通用）
 
-当用户要求「生成 commit / 写提交信息 / 提交前总结 diff」时，**只读已暂存改动并起草 commit 文案**，交给用户参考取用。
+先根据用户口令判断模式，再处理**已暂存**改动。
+
+## 意图分流（先做）
+
+| 用户口令 | 模式 |
+|---|---|
+| 生成 commit 文案、写 commit message、生成提交信息、提交前总结 diff、帮我起草提交说明 | **只读出文案** |
+| 提交、拆分提交、帮我 commit、提交这些改动、请提交暂存 | **执行提交** |
+| 同时出现「不要自动 commit / 只出文案 / 不要提交」 | **只读出文案**（禁止覆盖用户的明确限制） |
+| 口令含「提交」但目标是出文案（如「生成提交信息」） | **只读出文案** |
+
+口令含「提交」或「拆分提交」且没有上表中的出文案/禁止提交限制时，视为用户明确要求本次 commit。
 
 ## 核心边界（务必遵守）
 
-- **默认只读**：不替用户 `git add`、不执行 `git commit` / `git push` / `git commit --amend` / force push、不改 git config。仅当用户明确要求时才执行相应操作。
-- **暂存区是唯一依据**：commit 文案只描述 `git diff --cached` 的内容；未暂存改动仅用于「遗漏提示」。
+- **默认只读**：不替用户做第一次 `git add`，不执行 `git commit` / `git push` / `git commit --amend` / force push，不改 git config。
+- **执行提交仅在提交模式**：口令明确要求提交或拆分提交时，才允许在已暂存文件间重排 `git add` 并 `commit`。
+- **暂存区是唯一依据**：commit 内容只来自 `git diff --cached`；未暂存改动只做遗漏提示，不自动纳入提交。
 - **不假设项目结构**：type/scope/语言风格从当前仓库自适应推断（见 Step 2），不写死任何目录或框架。
+- **始终禁止**：`git push`、`git commit --amend`（除非用户另说）、force push、改 git config、提交 `.env` / 密钥 / 构建产物。
 
 ## 执行流程
 
@@ -45,38 +63,81 @@ git log -15 --format='%s%n%b%n---'
 
 ### Step 3：检查暂存区
 
-**暂存区为空则停止生成**，提示用户先自行暂存：
+**暂存区为空则停止**，提示用户先自行暂存。提交模式下同样不把工作区改动擅自加入：
 
 ```markdown
 ## 暂存区为空
 
-当前没有 `git add` 的内容。请先暂存本次要提交的改动，再让我生成文案：
+当前没有 `git add` 的内容。请先暂存本次要提交的改动：
 
     git add <path>        # 或用 IDE 的「源代码管理 → 暂存更改」
 
-一次提交对应一个逻辑改动。暂存完成后再说「生成 commit 文案」即可。
+一次提交对应一个逻辑改动。暂存完成后再说「生成 commit 文案」或「提交」。
 ```
 
-暂存区有内容则继续，并做**遗漏 / 风险检查**（只提示，不自动处理）：
+暂存区有内容则继续，并做**遗漏 / 风险检查**：
 
-| 检查项 | 处理 |
-|---|---|
-| `git diff` 有相关改动但未 staged | 列出未暂存文件，提示「是否遗漏 / 是否属于本次提交」 |
-| 同一逻辑只暂存了部分文件 | 提醒可能不完整（如改了公共模块却漏 add 引用方） |
-| staged 含构建产物 / 生成物 / 依赖目录（如 `dist/`、`build/`、`node_modules/`、编译输出） | **警告**：通常不应提交，建议 `git restore --staged <path>` |
-| staged 含 `.env*` / 密钥 / token / 凭证 / `*.local.*` | **警告**：不应提交，建议撤出暂存 |
-| staged 含注释掉的校验、本地 bypass、调试 `console.log` / `print` / `debugger` | 在「风险提示」列出，建议不要进 commit |
+| 检查项 | 只读出文案 | 执行提交 |
+|---|---|---|
+| `git diff` 有相关改动但未 staged | 列出未暂存文件，提示是否遗漏 | 同左；**不**把它们 add 进本次提交 |
+| 同一逻辑只暂存了部分文件 | 提醒可能不完整 | 同左；可继续提交已暂存部分，并在简报中说明 |
+| staged 含构建产物 / 生成物 / 依赖目录（如 `dist/`、`build/`、`node_modules/`、编译输出） | **警告**，建议撤出暂存 | 先 `git restore --staged <path>` 撤出，再提交其余内容；若撤出后暂存为空则停止 |
+| staged 含 `.env*` / 密钥 / token / 凭证 / `*.local.*` | **警告**，不应提交 | 先撤出暂存；**禁止**写入 commit。若无法可靠判断是否为密钥，停下询问 |
+| staged 含注释掉的校验、本地 bypass、调试 `console.log` / `print` / `debugger` | 在「风险提示」列出 | 先停下说明风险，等用户确认是否仍提交 |
 
 ### Step 4：判断是否需要拆分
 
 阅读**全部** staged diff，归纳「做了什么、为什么」。若已暂存内容包含**多个互不相关的逻辑主题**（如「修 bug」+「无关重构」+「改文档」混在一起）：
 
-- **主动建议拆分成多个 commit**，为每个主题各给一条 message，并给出各自的 `git add`/`git reset` 分组建议（供用户参考，不自动执行）。
-- 若为单一主题，直接给一条 message。
+- 按主题分组，每组一条 message。
+- **只读出文案**：给出各组 message 与 `git add` / `git restore --staged` 分组建议，不执行。
+- **执行提交**：按 Step 6 真正拆分并 commit。
+- 若为单一主题：只读模式给一条 message；提交模式直接提交当前暂存内容。
+- **同一文件混了多个主题、无法按路径拆开**：不强行拆 hunk。只读模式说明限制并请用户决定整文件归属；提交模式先说明限制并请用户决定，**未确认前不提交该文件**。
 
-### Step 5：起草 message（见下方规范），按固定模板输出
+### Step 5：起草 message
 
-## 输出模板
+按下方「Commit 规范」起草。只读模式按「出文案输出模板」交给用户复制；提交模式进入 Step 6。
+
+### Step 6：提交模式执行
+
+仅当 Step 意图为**执行提交**时进行。提交前用 HEREDOC 写完整 message，禁止改 git config、禁止 `--no-verify`、禁止 amend / push。
+
+**单一主题**
+
+1. 对当前暂存内容执行一次 `git commit`。
+2. 运行 `git status --short` 与 `git log -1 --format='%h %s'` 核对。
+
+**多主题（按路径可拆）**
+
+1. 先在回复中列出分组：每组路径 + 拟用 message。
+2. 记下当前已暂存路径，然后只在这些路径间重排：
+
+```bash
+git restore --staged -- <原先已暂存的路径...>
+git add -- <本组路径...>
+git commit -m "$(cat <<'EOF'
+<完整 message>
+EOF
+)"
+```
+
+3. 按依赖顺序提交：基础改动在前，消费方在后。每组只 `git add` 该组明确路径。禁止 `git add .` / `git add -A`。
+4. 全部完成后运行 `git status --short`，确认各组已提交、未把未暂存文件带进去。
+
+**提交失败**
+
+- hook 拒绝：修复问题后**新建** commit，禁止 amend（除非用户明确要求且满足 amend 条件）。
+- 无改动可提交：停止并说明，不创建空 commit。
+
+**提交模式简报**（中文，简短）：
+
+- 模式：提交 / 拆分提交
+- 每个 commit 的 hash、subject、包含路径
+- 未纳入的未暂存文件（若有）
+- 因风险撤出或因混主题停住的路径（若有）
+
+## 出文案输出模板
 
 ```markdown
 ## 暂存范围
@@ -163,7 +224,7 @@ PowerShell：
 ### footer（可选）
 
 - 破坏性变更：type 后加 `!`（如 `feat!:`）**并**在 footer 写 `BREAKING CHANGE: <说明>`。
-- 关联工单：`Closes #123` / `Refs #123`（按仓库习惯）。
+- 关联工单：`Closes #123` / `Refs #123`（按仓库习惯）。REQ 工作流中的提交带同一 `REQ-ID`。
 
 ## 示例
 
@@ -195,12 +256,15 @@ refactor: 抽离公共请求封装，移除各页面重复拦截逻辑
 ## 输出前自检
 
 ```
-□ 已确认 staged 非空；为空则只提示、不杜撰 message
-□ message 仅描述 git diff --cached 中的内容
-□ 未暂存的相关文件已在「提示」中列出
-□ 多主题已建议拆分并各给 message
+□ 已按口令判定只读出文案或执行提交
+□ 已确认 staged 非空；为空则只提示、不杜撰 message、不擅自 add 工作区
+□ message 仅描述本次实际纳入 commit 的 staged 内容
+□ 未暂存的相关文件已提示，且未在提交模式被擅自 add
+□ 多主题已分组；只读模式已各给 message；提交模式已按组 commit
+□ 同一文件混主题时未强行拆 hunk
 □ type 归类正确（构建/CI/样式语义无误，UI 视觉未误标为 style）
 □ subject 为中文、非空、非「修改/更新」
 □ 破坏性变更已加 `!` 与 BREAKING CHANGE
-□ 未擅自 git add / git commit
+□ 只读模式未执行 git add / git commit
+□ 提交模式未 push / amend，且未提交密钥与构建产物
 ```
